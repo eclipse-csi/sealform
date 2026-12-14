@@ -46,6 +46,7 @@ class DesiredArtifactConfiguration:
 class DesiredApproval:
     approvers: list[Principal]
     required: int
+    allow_self_approval: bool = False
 
 
 @dataclass

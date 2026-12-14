@@ -313,6 +313,7 @@ class Executor:
             body["approval"] = {
                 "approverIds": self._ids(action, "approvers"),
                 "numberOfRequiredApprovals": dsp.approval.required,
+                "allowSelfApproval": dsp.approval.allow_self_approval,
             }
         if dsp.trusted_build_system_verification:
             tbsv: dict[str, Any] = {"requireTrustedBuildSystem": True}

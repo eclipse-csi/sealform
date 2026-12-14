@@ -60,6 +60,7 @@ class Policy:
     disable_malware_scanning: bool
     tbsv: dict[str, Any] | None
     active: bool = True
+    allow_self_approval: bool = False
 
 
 @dataclass
@@ -246,6 +247,7 @@ class FakeSignPath:
             "submitters": [self.participant(i) for i in p.submitter_ids],
             "approvers": [self.participant(i) for i in p.approver_ids],
             "numberOfRequiredApprovals": p.required,
+            "allowSelfApproval": p.allow_self_approval,
             "certificateLink": f"{BASE}/v1/{ORG_ID}/Certificates/{p.certificate}",
             "disableMalwareScanning": p.disable_malware_scanning,
             "verifiesTrustedBuildSystem": bool(p.tbsv and p.tbsv.get("requireTrustedBuildSystem")),
@@ -380,6 +382,8 @@ class FakeSignPath:
         approval = body.get("approval")
         approvers = approval["approverIds"] if approval else []
         required = approval["numberOfRequiredApprovals"] if approval else 0
+        if approval and not isinstance(approval.get("allowSelfApproval"), bool):
+            raise _bad("The AllowSelfApproval field is required.")
         active_approvers = sum(
             1
             for a in approvers
@@ -398,6 +402,7 @@ class FakeSignPath:
             submitter_ids=list(body["submitterIds"]),
             approver_ids=list(approvers),
             required=required,
+            allow_self_approval=bool(approval and approval["allowSelfApproval"]),
             disable_malware_scanning=bool(body.get("disableMalwareScanning")),
             tbsv=tbsv if tbsv and tbsv.get("requireTrustedBuildSystem") else None,
         )

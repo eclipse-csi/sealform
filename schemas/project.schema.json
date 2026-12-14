@@ -17,6 +17,12 @@
           "minimum": 1,
           "title": "Required",
           "type": "integer"
+        },
+        "allow_self_approval": {
+          "default": false,
+          "description": "Let an approver approve a signing request they submitted themselves.",
+          "title": "Allow Self Approval",
+          "type": "boolean"
         }
       },
       "required": [

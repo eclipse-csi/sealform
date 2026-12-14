@@ -105,6 +105,7 @@ def comparable_policy(detail: SigningPolicyDetail) -> dict[str, Any]:
         else (
             approvers,
             detail.number_of_required_approvals,
+            detail.allow_self_approval,
         )
     )
     return {
@@ -767,7 +768,11 @@ class Planner:
             "purpose": dsp.purpose,
             "certificate": dsp.certificate.casefold(),
             "submitters": frozenset(submitters),
-            "approval": (frozenset(approvers), dsp.approval.required) if dsp.approval else None,
+            "approval": (
+                (frozenset(approvers), dsp.approval.required, dsp.approval.allow_self_approval)
+                if dsp.approval
+                else None
+            ),
             "trusted_build_system_verification": dsp.trusted_build_system_verification,
             "origin_verification": (
                 (sorted(ov.branches or []), sorted(ov.build_definitions or [])) if ov is not None else None
@@ -908,8 +913,12 @@ class Planner:
         if key == "submitters" and isinstance(value, frozenset):
             return self.resolver.labels(set(value))
         if key == "approval" and isinstance(value, tuple):
-            approvers, required = value
-            return {"approvers": self.resolver.labels(set(approvers)), "required": required}
+            approvers, required, allow_self_approval = value
+            return {
+                "approvers": self.resolver.labels(set(approvers)),
+                "required": required,
+                "allow_self_approval": allow_self_approval,
+            }
         if key == "origin_verification" and isinstance(value, tuple):
             return {"branches": value[0], "build_definitions": value[1]}
         return value

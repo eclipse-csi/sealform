@@ -99,7 +99,11 @@ def test_field_changes(make_config: ConfigFactory) -> None:
     policy = plan.actions[1]
     fields = {c.field: c for c in policy.changes}
     assert set(fields) == {"approval", "origin_verification"}
-    assert fields["approval"].new == {"approvers": ["alice@example.org"], "required": 1}
+    assert fields["approval"].new == {
+        "approvers": ["alice@example.org"],
+        "required": 1,
+        "allow_self_approval": False,
+    }
 
 
 def test_xml_change_shows_diff(make_config: ConfigFactory) -> None:

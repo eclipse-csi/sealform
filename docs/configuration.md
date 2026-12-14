@@ -102,6 +102,7 @@ signing_policies:
     approval:
       approvers: [alice@example.org, group:Alpha leads]
       required: 1
+      allow_self_approval: false             # true lets an approver approve their own signing request
     trusted_build_system_verification: true
     origin_verification:                     # requires trusted_build_system_verification
       branches: [main, 'release/*']

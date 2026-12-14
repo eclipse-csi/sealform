@@ -148,6 +148,10 @@ class ArtifactConfigurationSpec(_Strict):
 class ApprovalSpec(_Strict):
     approvers: list[PersonOrGroupRef] = Field(min_length=1)
     required: Annotated[int, Field(ge=1)] = 1
+    allow_self_approval: bool = Field(
+        default=False,
+        description="Let an approver approve a signing request they submitted themselves.",
+    )
 
 
 class OriginVerificationSpec(_Strict):

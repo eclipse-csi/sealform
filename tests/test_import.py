@@ -62,6 +62,18 @@ def test_round_trip_without_profile(make_config: ConfigFactory, tmp_path: Path) 
     assert_round_trip(fake, out)
 
 
+def test_self_approval_round_trips(make_config: ConfigFactory, tmp_path: Path) -> None:
+    fake = rich_fake()
+    project = RICH_PROJECT.replace("required: 2", "required: 2\n      allow_self_approval: true")
+    converge(fake, make_config({"projects/tech.beta.yaml": project}))
+    out = tmp_path / "imported"
+    assert run_import(fake, out).problems == []
+    policies = load_yaml_file(out / "projects/tech.beta.yaml").data["signing_policies"]
+    assert policies["release-signing"]["approval"]["allow_self_approval"] is True
+    assert "allow_self_approval" not in policies.get("manual", {}).get("approval", {})
+    assert_round_trip(fake, out)
+
+
 def test_xml_used_by_several_projects_goes_to_a_common_file(
     make_config: ConfigFactory, tmp_path: Path
 ) -> None:

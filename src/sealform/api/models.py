@@ -145,6 +145,7 @@ class SigningPolicyDetail(ApiModel):
     submitters: list[Participant] = Field(default_factory=list)
     approvers: list[Participant] = Field(default_factory=list)
     number_of_required_approvals: int = 0
+    allow_self_approval: bool = False
     purpose: str | None = None
     certificate_link: str | None = None
     disable_malware_scanning: bool = False

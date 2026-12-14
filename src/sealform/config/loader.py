@@ -399,6 +399,7 @@ class _ProjectBuilder:
                 approval = DesiredApproval(
                     approvers=[Principal.parse(a) for a in sp.approval.approvers],
                     required=sp.approval.required,
+                    allow_self_approval=sp.approval.allow_self_approval,
                 )
             submitters = [Principal.parse(s) for s in sp.submitters]
             for s in submitters:

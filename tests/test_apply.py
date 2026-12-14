@@ -126,6 +126,27 @@ def test_updates_converge(make_config: ConfigFactory) -> None:
     assert plan_for(fake, root).actions == []
 
 
+def test_self_approval_converges(make_config: ConfigFactory) -> None:
+    fake = rich_fake()
+    root = make_config({"projects/tech.beta.yaml": RICH_PROJECT})
+    converge(fake, root)
+    release = next(p for p in fake.project("tech.beta").policies if p.slug == "release-signing")
+    assert release.allow_self_approval is False
+
+    changed = RICH_PROJECT.replace("required: 2", "required: 2\n      allow_self_approval: true")
+    (root / "projects/tech.beta.yaml").write_text(changed.lstrip("\n"))
+    plan = plan_for(fake, root)
+    assert summary(plan) == ["update signing policy release-signing"]
+    (change,) = plan.actions[0].changes
+    assert change.field == "approval"
+    assert change.old["allow_self_approval"] is False
+    assert change.new["allow_self_approval"] is True
+    assert apply_plan(fake, plan).success
+    release = next(p for p in fake.project("tech.beta").policies if p.slug == "release-signing")
+    assert release.allow_self_approval is True
+    assert plan_for(fake, root).actions == []
+
+
 def test_declared_inactive_objects(make_config: ConfigFactory) -> None:
     fake = rich_fake()
     root = make_config({"projects/tech.beta.yaml": RICH_PROJECT})

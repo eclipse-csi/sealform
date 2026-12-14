@@ -287,6 +287,8 @@ class Importer:
                     "approvers": self._refs(detail.approvers, f"{where} approvers", allow_ci=False),
                     "required": detail.number_of_required_approvals,
                 }
+                if detail.allow_self_approval:
+                    entry["approval"]["allow_self_approval"] = True
             if view["trusted_build_system_verification"]:
                 entry["trusted_build_system_verification"] = True
             tbs = detail.trusted_build_system_verification
