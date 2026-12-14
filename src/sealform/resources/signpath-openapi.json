@@ -12467,6 +12467,7 @@
         "type": "object",
         "properties": {
           "pipelinePolicies": {
+            "uniqueItems": true,
             "type": "array",
             "items": {
               "type": "string"
@@ -12982,6 +12983,7 @@
       },
       "ProjectsGetSigningPolicyItemApiModel": {
         "required": [
+          "allowSelfApproval",
           "approvers",
           "certificateLink",
           "disableMalwareScanning",
@@ -13033,6 +13035,9 @@
             "minimum": 0,
             "type": "integer",
             "format": "int32"
+          },
+          "allowSelfApproval": {
+            "type": "boolean"
           },
           "purpose": {
             "$ref": "#/components/schemas/Purpose"
@@ -13450,6 +13455,7 @@
       },
       "SigningPoliciesGetApiModel": {
         "required": [
+          "allowSelfApproval",
           "approvers",
           "certificateLink",
           "disableMalwareScanning",
@@ -13501,6 +13507,9 @@
             "minimum": 0,
             "type": "integer",
             "format": "int32"
+          },
+          "allowSelfApproval": {
+            "type": "boolean"
           },
           "purpose": {
             "$ref": "#/components/schemas/Purpose"
@@ -13686,6 +13695,7 @@
       },
       "SigningPolicyApprovalApiModel": {
         "required": [
+          "allowSelfApproval",
           "approverIds",
           "numberOfRequiredApprovals"
         ],
@@ -13703,6 +13713,9 @@
             "minimum": 1,
             "type": "integer",
             "format": "int32"
+          },
+          "allowSelfApproval": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false

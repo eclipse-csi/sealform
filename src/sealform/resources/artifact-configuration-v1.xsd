@@ -38,6 +38,9 @@
             <xs:element name="rpm-file" type="RootRpmFileElement" />
             <xs:element name="deb-file" type="RootDebFileElement" />
             <xs:element name="apk-file" type="RootApkFileElement" />
+            <xs:element name="apple-mach-o-file" type="RootAppleMachOFileElement" />
+            <xs:element name="apple-dmg-file" type="RootAppleDmgFileElement" />
+            <xs:element name="apple-pkg-file" type="RootApplePkgFileElement" />
             <xs:element name="oci-image-layout-archive-file" type="RootOciImageLayoutArchiveFileElement" />
           </xs:choice>
         </xs:sequence>
@@ -97,6 +100,12 @@
       <xs:element name="deb-file-set" type="DebFileSetElement" minOccurs="0" maxOccurs="1" />
       <xs:element name="apk-file" type="ApkFileElement" minOccurs="0" maxOccurs="1" />
       <xs:element name="apk-file-set" type="ApkFileSetElement" minOccurs="0" maxOccurs="1" />
+      <xs:element name="apple-mach-o-file" type="AppleMachOFileElement" minOccurs="0" maxOccurs="1" />
+      <xs:element name="apple-mach-o-file-set" type="AppleMachOFileSetElement" minOccurs="0" maxOccurs="1" />
+      <xs:element name="apple-dmg-file" type="AppleDmgFileElement" minOccurs="0" maxOccurs="1" />
+      <xs:element name="apple-dmg-file-set" type="AppleDmgFileSetElement" minOccurs="0" maxOccurs="1" />
+      <xs:element name="apple-pkg-file" type="ApplePkgFileElement" minOccurs="0" maxOccurs="1" />
+      <xs:element name="apple-pkg-file-set" type="ApplePkgFileSetElement" minOccurs="0" maxOccurs="1" />
       <xs:element name="oci-image-layout-archive-file" type="OciImageLayoutArchiveFileElement" minOccurs="0" maxOccurs="1" />
       <xs:element name="oci-image-layout-archive-file-set" type="OciImageLayoutArchiveSetElement" minOccurs="0" maxOccurs="1" />
     </xs:choice>
@@ -1434,6 +1443,156 @@
     </xs:complexContent>
   </xs:complexType>
 
+  <!-- Apple Mach-O -->
+  <xs:complexType name="RootAppleMachOFileElement">
+    <xs:complexContent>
+      <xs:extension base="RootItemElementBase">
+        <xs:sequence>
+          <xs:element ref="apple-code-sign" minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="AppleMachOFileElement">
+    <xs:complexContent>
+      <xs:extension base="ContentItemWithPathElementBase">
+        <xs:sequence>
+          <xs:element ref="apple-code-sign" minOccurs="0" maxOccurs="unbounded" />
+          <xs:element ref="include-in-provenance" minOccurs="0" maxOccurs="1" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="AppleMachOFileSetElement">
+    <xs:complexContent>
+      <xs:extension base="SetElementBase">
+        <xs:sequence>
+          <xs:element name="include" type="AppleMachOFileIncludeElement" minOccurs="1" maxOccurs="unbounded" />
+          <xs:element name="for-each" type="AppleMachOFileSetForEachElement" minOccurs="0" maxOccurs="1" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="AppleMachOFileSetForEachElement">
+    <xs:complexContent>
+      <xs:extension base="SetForEachElementBase">
+        <xs:sequence>
+          <xs:element ref="apple-code-sign" minOccurs="0" maxOccurs="unbounded" />
+          <xs:element ref="include-in-provenance" minOccurs="0" maxOccurs="1" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="AppleMachOFileIncludeElement">
+    <xs:complexContent>
+      <xs:extension base="IncludeElementBase" />
+    </xs:complexContent>
+  </xs:complexType>
+
+  <!-- Apple Disk Image (DMG) -->
+  <xs:complexType name="RootAppleDmgFileElement">
+    <xs:complexContent>
+      <xs:extension base="RootItemElementBase">
+        <xs:sequence>
+          <xs:element ref="apple-code-sign" minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="AppleDmgFileElement">
+    <xs:complexContent>
+      <xs:extension base="ContentItemWithPathElementBase">
+        <xs:sequence>
+          <xs:element ref="apple-code-sign" minOccurs="0" maxOccurs="unbounded" />
+          <xs:element ref="include-in-provenance" minOccurs="0" maxOccurs="1" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="AppleDmgFileSetElement">
+    <xs:complexContent>
+      <xs:extension base="SetElementBase">
+        <xs:sequence>
+          <xs:element name="include" type="AppleDmgFileIncludeElement" minOccurs="1" maxOccurs="unbounded" />
+          <xs:element name="for-each" type="AppleDmgFileSetForEachElement" minOccurs="0" maxOccurs="1" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="AppleDmgFileSetForEachElement">
+    <xs:complexContent>
+      <xs:extension base="SetForEachElementBase">
+        <xs:sequence>
+          <xs:element ref="apple-code-sign" minOccurs="0" maxOccurs="unbounded" />
+          <xs:element ref="include-in-provenance" minOccurs="0" maxOccurs="1" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="AppleDmgFileIncludeElement">
+    <xs:complexContent>
+      <xs:extension base="IncludeElementBase" />
+    </xs:complexContent>
+  </xs:complexType>
+
+  <!-- Apple Installer Package (PKG) -->
+  <xs:complexType name="RootApplePkgFileElement">
+    <xs:complexContent>
+      <xs:extension base="RootItemElementBase">
+        <xs:sequence>
+          <xs:element ref="apple-code-sign" minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="ApplePkgFileElement">
+    <xs:complexContent>
+      <xs:extension base="ContentItemWithPathElementBase">
+        <xs:sequence>
+          <xs:element ref="apple-code-sign" minOccurs="0" maxOccurs="unbounded" />
+          <xs:element ref="include-in-provenance" minOccurs="0" maxOccurs="1" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="ApplePkgFileSetElement">
+    <xs:complexContent>
+      <xs:extension base="SetElementBase">
+        <xs:sequence>
+          <xs:element name="include" type="ApplePkgFileIncludeElement" minOccurs="1" maxOccurs="unbounded" />
+          <xs:element name="for-each" type="ApplePkgFileSetForEachElement" minOccurs="0" maxOccurs="1" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="ApplePkgFileSetForEachElement">
+    <xs:complexContent>
+      <xs:extension base="SetForEachElementBase">
+        <xs:sequence>
+          <xs:element ref="apple-code-sign" minOccurs="0" maxOccurs="unbounded" />
+          <xs:element ref="include-in-provenance" minOccurs="0" maxOccurs="1" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="ApplePkgFileIncludeElement">
+    <xs:complexContent>
+      <xs:extension base="IncludeElementBase" />
+    </xs:complexContent>
+  </xs:complexType>
+
   <!-- Oci Image Layout Archive File (Tar) -->
   <xs:complexType name="RootOciImageLayoutArchiveFileElement">
     <xs:complexContent>
@@ -1664,7 +1823,9 @@
   <xs:element name="opc-sign" type="OpcSignElement" />
   <xs:complexType name="OpcSignElement">
     <xs:complexContent>
-      <xs:extension base="FileSigningDirectiveElementBase" />
+      <xs:extension base="FileSigningDirectiveElementBase">
+        <xs:attribute name="append" type="appendOrArgumentReference" use="optional" default="false" />
+      </xs:extension>
     </xs:complexContent>
   </xs:complexType>
 
@@ -1753,6 +1914,22 @@
       <xs:enumeration value="origin" />
       <xs:enumeration value="maint" />
       <xs:enumeration value="archive" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="apple-code-sign" type="AppleCodeSignElement" />
+  <xs:complexType name="AppleCodeSignElement">
+    <xs:complexContent>
+      <xs:extension base="FileSigningDirectiveElementBase">
+        <xs:attribute name="flags" type="appleCodeSignFlags" use="optional" default="runtime" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:simpleType name="appleCodeSignFlags">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="none" />
+      <xs:enumeration value="runtime" />
     </xs:restriction>
   </xs:simpleType>
 
